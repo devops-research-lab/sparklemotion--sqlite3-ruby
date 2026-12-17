@@ -6,7 +6,7 @@ jobs:
   rubocop:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - uses: ruby/setup-ruby@v1
       with:
         ruby-version: '3.3'
@@ -16,7 +16,7 @@ jobs:
     needs: rubocop
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - uses: ruby/setup-ruby-pkgs@v1
       with:
         ruby-version: '3.3'
@@ -62,7 +62,7 @@ jobs:
         git config --system core.eol lf
 
         '
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - uses: ruby/setup-ruby-pkgs@v1
       with:
         ruby-version: ${{ matrix.ruby }}
@@ -90,7 +90,7 @@ jobs:
         dnf install -y ruby ruby-devel libyaml-devel
 
         '
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - run: bundle install
     - run: bundle exec rake compile -- --disable-system-libraries
     - run: bundle exec rake test
@@ -120,7 +120,7 @@ jobs:
         git config --system core.eol lf
 
         '
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - uses: ruby/setup-ruby-pkgs@v1
       with:
         ruby-version: ${{ matrix.ruby }}
@@ -135,7 +135,7 @@ jobs:
     needs: basic
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - uses: ruby/setup-ruby-pkgs@v1
       with:
         ruby-version: '3.3'
@@ -154,7 +154,7 @@ jobs:
     outputs:
       rcd_image_version: ${{ steps.rcd_image_version.outputs.rcd_image_version }}
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - uses: actions/cache@v4
       with:
         path: ports/archives
@@ -171,7 +171,7 @@ jobs:
     name: build source
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - uses: actions/cache@v4
       with:
         path: ports/archives
@@ -210,7 +210,7 @@ jobs:
           compile_flags: --with-opt-dir=$(brew --prefix sqlite3)
     runs-on: ${{ matrix.os }}-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - uses: ruby/setup-ruby-pkgs@v1
       with:
         ruby-version: ${{ matrix.ruby }}
@@ -240,7 +240,7 @@ jobs:
         - x86_64-linux
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - uses: actions/cache@v4
       with:
         path: ports/archives
@@ -276,7 +276,7 @@ jobs:
           docker_platform: --platform=linux/386
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - uses: actions/download-artifact@v4
       with:
         name: cruby-${{ matrix.platform }}-gem
@@ -312,7 +312,7 @@ jobs:
           platform: x64-mingw-ucrt
     runs-on: ${{ matrix.os }}-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - uses: ruby/setup-ruby@v1
       with:
         ruby-version: ${{ matrix.ruby }}
@@ -340,7 +340,7 @@ jobs:
     container:
       image: ruby:${{matrix.ruby}}-${{matrix.flavor}}
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - uses: actions/download-artifact@v4
       with:
         name: cruby-x86_64-linux-gem
